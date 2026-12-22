@@ -1,7 +1,14 @@
 #pragma once
+#include "Piece.h"
+#include "Pieces.h"
 
-class Board{
-    protected:
-    int Board[8][8];
+class BoardChess {
+    private:
+    Piece pieces;
+    Piece* Board[8][8] = {nullptr};
     
+    public:
+        BoardChess(){
+            Board[1][1] = new Pawn();
+        }  
 };

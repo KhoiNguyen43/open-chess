@@ -7,8 +7,10 @@ enum class Color{
 };
 
 class Piece {
+    protected:
     Position pos;
     Color col;
 
     void move();
+
 };
