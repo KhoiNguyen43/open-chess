@@ -11,6 +11,15 @@ class Piece {
     Position pos;
     Color col;
 
-    void move();
+    public:
+    Piece() = default;
+    Piece(Color c, Position p = {});
 
+    void SetColor(Color c){
+        col = c;
+    }
+    Position GetPos(){
+        return pos;
+    }
+    void move();
 };

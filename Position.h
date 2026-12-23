@@ -1,23 +1,20 @@
 #pragma once
 
 class Position{
+    protected:
     int row, column;
     
     public:
-        void SetPos(int row, int column){
-            this->column = column;
-            this->row = row;
+        void SetPos(Position pos){
+            this->column = pos.column;
+            this->row = pos.row;
         }
 
-        int GetPos(int column, int row){
-            return column,row;
+        int GetCol(){
+            return this->column;
         }
 
-        int GetCol(int column){
-            return column;
-        }
-
-        int GetRow(int row){
-            return row;
+        int GetRow(){
+            return this->row;
         }
 };
