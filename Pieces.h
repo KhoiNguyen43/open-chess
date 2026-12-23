@@ -18,6 +18,7 @@ bool CanMoveXeo(Position CurPos,Position NextPos){
         int DisRow = NextPos.GetRow() - CurPos.GetRow();
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
         if(DisCol == DisRow) return true;
+        return false;
 }
 
 class Pawn : public Piece{
@@ -39,6 +40,9 @@ class Pawn : public Piece{
     }
 
     public:
+    Pawn(){
+        this->NameP = "Pawn";
+    }
     void move(Position nextPos){
         if(CheckMovePawn(nextPos)){
             this->pos.SetPos(nextPos);
@@ -48,6 +52,9 @@ class Pawn : public Piece{
 
 class Rook : public Piece{   
     public:
+    Rook(){
+        this->NameP = "Rook";
+    }
     void Move(Position NextPos){
         if(CanMoveStraight(this->pos,NextPos)){
             this->pos.SetPos(NextPos);
@@ -66,6 +73,9 @@ class Knight : public Piece{
     }
 
     public:
+    Knight(){
+        this->NameP = "Knight";
+    }
     void Move(Position NextPos){
         if(CheckMoveKnight(NextPos)){
             this->pos.SetPos(NextPos);
@@ -75,6 +85,9 @@ class Knight : public Piece{
 
 class Bishop : public Piece{
     public:
+    Bishop(){
+        this->NameP = "Bishop";
+    }
     void Move(Position NextPos){
         if(!CanMoveStraight(this->pos,NextPos) && CanMoveXeo(this->pos,NextPos)){
             this->pos.SetPos(NextPos);
@@ -84,6 +97,9 @@ class Bishop : public Piece{
 
 class Queen : public Piece{
     public:
+    Queen(){
+        this->NameP = "Queen";
+    }
     void Move(Position NextPos){
         if(CanMoveStraight(this->pos,NextPos) || CanMoveXeo(this->pos,NextPos)){
             this->pos.SetPos(NextPos);
@@ -101,6 +117,9 @@ class King : public Piece{
     }
 
     public:
+    King(){
+        this->NameP = "King";
+    }
     void Move(Position NextPos){
         if(CheckMoveKing(NextPos)){
             this->pos.SetPos(NextPos);

@@ -1,5 +1,7 @@
 #pragma once
 #include "Pieces.h"
+#include <iomanip>
+#include <string>
 
 class BoardChess {
     private:
@@ -7,6 +9,7 @@ class BoardChess {
     Piece* Board[8][8] = {nullptr};
     
     public:
+        //Build Quan
         BoardChess(){
             //Quan Mau Den
             //Con Chot Den
@@ -43,5 +46,26 @@ class BoardChess {
                     Board[i][j]->SetColor(Color::WHITE);
                 }
             }
+        }
+        
+        void ShowChessBoard(){
+            const int CELL_W = 10;
+            for(int i = 0; i < 8 ;i++){
+                std::cout << (i+1);
+                for(int j = 0 ; j < 8 ;j++){
+                    std::string cell = "";
+                    if (Board[i][j] != nullptr) {
+                        if (Board[i][j]->GetColor() == Color::BLACK) {
+                            cell = Board[i][j]->GetName() + " - B";
+                        }
+                        else if (Board[i][j]->GetColor() == Color::WHITE) {
+                            cell = Board[i][j]->GetName() + " - W"; // Bỏ dấu cách thừa sau W
+                        }
+                    }
+                    std::cout << "| " << std::left << std::setw(CELL_W) << cell << " ";
+                }
+                std::cout << "|\n";
+            }
         }  
+        
 };
