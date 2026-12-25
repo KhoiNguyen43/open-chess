@@ -48,32 +48,32 @@ int PlayingChess(){
         if(LuotQuanTrang) std::cout << "Luot " << CountTurn << " - Quan Trang Di\n";
         else std::cout << "Luot " << CountTurn << " - Quan Den Di\n";
         board.ShowChessBoard();
-        std::cout << "\n0.Choi Tiep\n";
-        std::cout << "1.Dau Hang\n";
+        std::cout << "\n1.Choi Tiep\n";
+        std::cout << "2.Dau Hang\n";
         std::cout << "Nhap Lua Chon Cua Ban: ";
         std::cin >> Select;
         int cr = 0, cc = 0 , nr = 0 , nc = 0;
         switch (Select)
             {
             case 1:{
+                while(true){
                 std::cout << "--------------------------------------------------------------\n";
                 std::cout << "Nhap vi tri Quan ban muon di(Nhap Dong Cot): ";
                 std::cin >> cr >> cc;
                 Piece* CurTurn = board.GetPiece((cr-1),(cc-1));
-                if(LuotQuanTrang && CurTurn->GetColor() == Color::WHITE){
-                    std::cout << "Ban dang chon quan :" << CurTurn->GetName() << " - " << cr << "/" << cc << std::endl;
-                    std::cout << "Nhap vi tri ban muon di(Nhap Dong Cot): ";
+                bool DungMau = (LuotQuanTrang && CurTurn->GetColor() == Color::WHITE) || (!LuotQuanTrang && CurTurn->GetColor() == Color::BLACK);
+                if(DungMau){
+                    std::cout << "Ban dang chon quan: " << CurTurn->GetName() << " - " << cr << "/" << cc << std::endl;
+                    std::cout << "Nhap vi tri ban muon di(Nhap so Dong-Cot): ";
                     std::cin >> nr >> nc;
-                    if(board.MovePiece(cr-1,cc-1,nr-1,nc-1)) CountTurn++;
-                }else if(!LuotQuanTrang && CurTurn->GetColor() == Color::BLACK){
-                    std::cout << "Ban dang chon quan :" << CurTurn->GetName() << " - " << cr << "/" << cc << std::endl;
-                    std::cout << "Nhap vi tri ban muon di(Nhap Dong Cot): ";
-                    std::cin >> nr >> nc;
-                    if(board.MovePiece(cr-1,cc-1,nr-1,nc-1)) CountTurn++;
+                    if(board.MovePiece(cr-1,cc-1,nr-1,nc-1)){
+                        CountTurn++;
+                        break;
+                    }else std::cout << "Vi tri khong hop le!\n";
                 }else{
                     std::cout << "Vui Long Chon Dung Quan Cua Ban!";
-                    break;
-                }        
+                }
+            }        
             break;
             }
             case 2:

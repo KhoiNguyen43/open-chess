@@ -2,6 +2,7 @@
 #include "Pieces.h"
 #include <iomanip>
 #include <string>
+#include <iostream>
 
 class BoardChess {
     private:
@@ -46,53 +47,75 @@ class BoardChess {
                     Board[i][j]->SetColor(Color::WHITE);
                 }
             }
+
+            for (int i = 0; i < 8; i++) {
+                for (int j = 0; j < 8; j++) {
+                    if (Board[i][j] != nullptr) {
+                        Board[i][j]->SetBoard(Board);
+                    }
+                }
+            }
         }
         
-        void ShowChessBoard(){
-            const int CELL_W = 10;
-            for(int i = 0; i < 8 ;i++){
-                std::cout << (i+1);
-                for(int j = 0 ; j < 8 ;j++){
-                    std::string cell = "";
-                    if (Board[i][j] != nullptr) {
-                        if (Board[i][j]->GetColor() == Color::BLACK) {
-                            cell = Board[i][j]->GetName() + " - B";
-                        }
-                        else if (Board[i][j]->GetColor() == Color::WHITE) {
-                            cell = Board[i][j]->GetName() + " - W"; // Bỏ dấu cách thừa sau W
-                        }
+
+    void ShowChessBoard() {
+        const int CELL_W = 10;
+        const int SLOT_W = CELL_W + 3;           // "| " + 10 ký tự + " " = 13 ký tự
+        const int LEFT_PAD = (SLOT_W + 1) / 2;   // 7 ký tự (đẩy số cột vào giữa ô)
+        const int RIGHT_PAD = SLOT_W - LEFT_PAD; // 6 khoảng trắng bù phần còn lại
+
+        for (int i = 0; i < 8; i++) {
+            std::cout << (i + 1);
+            for (int j = 0; j < 8; j++) {
+                std::string cell = "";
+                if (Board[i][j] != nullptr) {
+                    if (Board[i][j]->GetColor() == Color::BLACK) {
+                        cell = Board[i][j]->GetName() + " - B";
                     }
-                    std::cout << "| " << std::left << std::setw(CELL_W) << cell << " ";
+                    else if (Board[i][j]->GetColor() == Color::WHITE) {
+                        cell = Board[i][j]->GetName() + " - W";
+                    }
                 }
-                std::cout << "|\n";
+                std::cout << "| " << std::left << std::setw(CELL_W) << cell << " ";
             }
-        }  
+            std::cout << "|\n";
+        }
+
+        // Đường kẻ ngang phân cách bàn cờ với dãy số bên dưới
+        std::string border = " +";
+        for (int j = 0; j < 8; j++) {
+            border += std::string(CELL_W + 2, '-') + "+";
+        }
+        std::cout << border << "\n";
+
+        // Dãy số cột 1..8 căn giữa dưới mỗi ô
+        std::cout << " "; // Chừa 1 dấu cách khớp với cột số hàng 1..8 bên trái
+        for (int j = 0; j < 8; j++) {
+            std::cout << std::right << std::setw(LEFT_PAD) << (j + 1) << std::setw(RIGHT_PAD) << "";
+        }
+        std::cout << "\n";
+    }  
         
         Piece* GetPiece(int Row, int Col){
             if(Row < 0 || Row > 8 || Col < 0 || Col > 8) return nullptr;
             return Board[Row][Col];
         }
 
-        bool MovePiece(int CurRow, int CurCol, int NextRow, int NextCol) {
-            Piece* current = GetPiece(CurRow, CurCol);
-            if (current == nullptr) return false;
-            if(NextRow < 0 || NextRow > 8 || NextCol < 0 || NextCol > 8) return false;
-            if(CurRow == NextRow && CurCol == NextCol) return false;
+            bool MovePiece(int CurRow, int CurCol, int NextRow, int NextCol) {
+                Piece* current = GetPiece(CurRow, CurCol);
+                if(current == nullptr) return false;
+                if(NextRow < 0 || NextRow > 8 || NextCol < 0 || NextCol > 8) return false;
+                if(CurRow == NextRow && CurCol == NextCol) return false;
 
-            std::cout << "[DEBUG] Truoc CheckMove\n";
-            bool ok = current->CheckMove(CurRow, CurCol, NextRow, NextCol);
-            std::cout << "[DEBUG] Sau CheckMove: " << ok << "\n";
-            if (!ok) return false;
+                if (!current->CheckMove(CurRow,CurCol,NextRow,NextCol)) {
+                    return false;
+                }
 
-            if (!current->CheckMove(CurRow,CurCol,NextRow,NextCol)) {
-                return false;
+                // if (Board[NextRow][NextCol] != nullptr) {
+                //     delete Board[NextRow][NextRow];
+                // }
+                Board[NextRow][NextCol] = current;
+                Board[CurRow][CurCol] = nullptr;
+                return true;
             }
-
-            if (Board[NextRow][NextCol] != nullptr) {
-                delete Board[NextRow][NextRow];
-            }
-            Board[NextRow][NextCol] = current;
-            Board[CurRow][CurCol] = nullptr;
-            return true;
-        }
 };

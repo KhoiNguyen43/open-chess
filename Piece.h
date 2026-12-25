@@ -29,6 +29,10 @@ class Piece {
        return NameP; 
     }
 
+    void SetBoard(Piece* (*b)[8]) {
+        this->Board = b;
+    }
+
     virtual bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
         return false;
     }  

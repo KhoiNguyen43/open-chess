@@ -24,20 +24,33 @@ class Pawn : public Piece{
     }
 
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
-        if(this->col == Color::WHITE){
-            if(CurRow <= NextCol) return false;
-            else if((CurCol - 1 == NextRow) && (CurCol == NextCol) && Board[NextRow][NextCol] == nullptr) return true;
-            else if((Board[CurRow-1][CurCol-1] == nullptr || Board[CurRow-1][CurCol+1] == nullptr)) return true;
-            else if(CurRow == 6){
-                if((CurCol + 2 == NextRow) && (CurCol == NextCol)) return true;
+        int DisCol = NextCol - CurCol;
+        int DisRow = NextRow - CurRow;
+        Piece* target = Board[NextRow][NextCol];
+        if(this->GetColor() == Color::WHITE){    
+            if(CurRow == 6 && DisRow == -2 && DisCol == 0){
+                if(Board[CurRow - 1][CurCol] == nullptr && target == nullptr)
+                return true;
+            }
+            else if(DisRow == -1 && DisCol == 0){
+                if(target == nullptr) return true;
+            }
+            if(DisRow == -1 && (DisCol == 1 || DisCol == -1)){
+                if(target != nullptr && target->GetColor() != this->GetColor())
+                return true;
             }
         }
-        else if(this->col == Color::BLACK){
-            if(CurRow >= NextRow) return false;
-            else if((CurRow + 1 == NextRow) && (CurCol == NextCol) && Board[NextRow][NextCol] == nullptr) return true;
-            else if(Board[CurRow+1][CurCol-1] == nullptr || Board[CurRow+1][CurCol+1] == nullptr) return true;
-            else if(CurRow == 1){
-                if((CurCol + 2 == NextRow) && (CurCol == NextCol)) return true;
+        else if(this->GetColor() == Color::BLACK){
+            if(CurRow == 1 && DisRow == 2 && DisCol == 0){
+                if(Board[CurRow + 1][CurCol] == nullptr && target == nullptr)
+                return true;
+            }
+            else if(DisRow == 1 && DisCol == 0){
+                if(target == nullptr) return true;
+            }
+            if(DisRow == -1 && (DisCol == 1 || DisCol == -1)){
+                if(target != nullptr && target->GetColor() != this->GetColor())
+                    return true;
             }
         }
         return false;
@@ -51,6 +64,7 @@ class Rook : public Piece{
         this->NameP = "Rook";
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        Piece* target = Board[NextRow][NextCol];
         if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol)) return true;
         return false;
     }
@@ -65,7 +79,7 @@ class Knight : public Piece{
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
-        if(DisCol == 0 || DisRow == 0) return false;
+        if(DisCol == 0 || DisRow == 0 || Board[NextRow][NextCol]->GetColor() == this->GetColor()) return false;
         else if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)) return true;
         return false;
     }
@@ -78,7 +92,7 @@ class Bishop : public Piece{
         this->NameP = "Bishop";
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
-        if(!CanMoveStraight(CurRow,CurCol,NextRow,NextCol) && CanMoveXeo(CurRow,CurCol,NextRow,NextCol)) return true;
+        if(CanMoveXeo(CurRow,CurCol,NextRow,NextCol)) return true;
         return false;
     }
 };
@@ -89,6 +103,11 @@ class Queen : public Piece{
         this->NameP = "Queen";
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        Piece* target = Board[NextRow][NextCol];
+        int DisCol = NextCol - CurCol;
+        int DisRow = NextRow - CurRow;
+        DisRow = abs(DisRow) , DisCol = abs(DisCol);
+        bool DiXungQuanh = (DisRow == 1) || (DisCol == 1) || !(target->GetColor() == this->GetColor());
         if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol) || CanMoveXeo(CurRow,CurCol,NextRow,NextCol)) return true;
         return false;
     }
