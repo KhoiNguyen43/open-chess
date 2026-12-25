@@ -68,4 +68,31 @@ class BoardChess {
             }
         }  
         
+        Piece* GetPiece(int Row, int Col){
+            if(Row < 0 || Row > 8 || Col < 0 || Col > 8) return nullptr;
+            return Board[Row][Col];
+        }
+
+        bool MovePiece(int CurRow, int CurCol, int NextRow, int NextCol) {
+            Piece* current = GetPiece(CurRow, CurCol);
+            if (current == nullptr) return false;
+            if(NextRow < 0 || NextRow > 8 || NextCol < 0 || NextCol > 8) return false;
+            if(CurRow == NextRow && CurCol == NextCol) return false;
+
+            std::cout << "[DEBUG] Truoc CheckMove\n";
+            bool ok = current->CheckMove(CurRow, CurCol, NextRow, NextCol);
+            std::cout << "[DEBUG] Sau CheckMove: " << ok << "\n";
+            if (!ok) return false;
+
+            if (!current->CheckMove(CurRow,CurCol,NextRow,NextCol)) {
+                return false;
+            }
+
+            if (Board[NextRow][NextCol] != nullptr) {
+                delete Board[NextRow][NextRow];
+            }
+            Board[NextRow][NextCol] = current;
+            Board[CurRow][CurCol] = nullptr;
+            return true;
+        }
 };

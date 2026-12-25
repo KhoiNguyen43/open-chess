@@ -3,51 +3,46 @@
 #include <cmath>
 
 //Di Thang
-bool CanMoveStraight(Position CurPos,Position NextPos){
-    int CurRow = CurPos.GetRow();
-    int CurCol = CurPos.GetCol();
-    int NextRow = NextPos.GetRow();
-    int NextCol = NextPos.GetCol();
+bool CanMoveStraight(int CurRow, int CurCol, int NextRow, int NextCol){
     if(CurRow == NextRow || CurCol == NextCol) return true;
     return false;
 }
 
 //Di Xeo
-bool CanMoveXeo(Position CurPos,Position NextPos){
-        int DisCol = NextPos.GetCol() - CurPos.GetCol();
-        int DisRow = NextPos.GetRow() - CurPos.GetRow();
+bool CanMoveXeo(int CurRow, int CurCol, int NextRow, int NextCol){
+        int DisCol = NextCol - CurCol;
+        int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
         if(DisCol == DisRow) return true;
         return false;
 }
 
 class Pawn : public Piece{
-    private:
-    bool CheckMovePawn(Position NextPos){
-        int curRow = this->pos.GetRow();
-        int curCol = this->pos.GetCol();
-        int NextRow = NextPos.GetRow();
-        int NextCol = NextPos.GetCol();
-        if(this->col == Color::WHITE){
-            if(curRow <= NextCol) return false;
-            else if((curCol + 1 == NextRow) && (curCol == NextCol)) return true;
-        }
-        else if(this->col == Color::BLACK){
-            if(curRow >= NextRow) return false;
-            else if((curRow - 1 == NextRow) && (curCol == NextCol)) return true;
-        }
-        return false;
-    }
-
     public:
     Pawn(){
         this->NameP = "Pawn";
     }
-    void move(Position nextPos){
-        if(CheckMovePawn(nextPos)){
-            this->pos.SetPos(nextPos);
+
+    bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        if(this->col == Color::WHITE){
+            if(CurRow <= NextCol) return false;
+            else if((CurCol - 1 == NextRow) && (CurCol == NextCol) && Board[NextRow][NextCol] == nullptr) return true;
+            else if((Board[CurRow-1][CurCol-1] == nullptr || Board[CurRow-1][CurCol+1] == nullptr)) return true;
+            else if(CurRow == 6){
+                if((CurCol + 2 == NextRow) && (CurCol == NextCol)) return true;
+            }
         }
+        else if(this->col == Color::BLACK){
+            if(CurRow >= NextRow) return false;
+            else if((CurRow + 1 == NextRow) && (CurCol == NextCol) && Board[NextRow][NextCol] == nullptr) return true;
+            else if(Board[CurRow+1][CurCol-1] == nullptr || Board[CurRow+1][CurCol+1] == nullptr) return true;
+            else if(CurRow == 1){
+                if((CurCol + 2 == NextRow) && (CurCol == NextCol)) return true;
+            }
+        }
+        return false;
     }
+
 };
 
 class Rook : public Piece{   
@@ -55,32 +50,26 @@ class Rook : public Piece{
     Rook(){
         this->NameP = "Rook";
     }
-    void Move(Position NextPos){
-        if(CanMoveStraight(this->pos,NextPos)){
-            this->pos.SetPos(NextPos);
-        }
+    bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol)) return true;
+        return false;
     }
 };
 
 class Knight : public Piece{
-    private:
-    bool CheckMoveKnight(Position NextPos){
-        int DisCol = NextPos.GetCol() - this->pos.GetCol();
-        int DisRow = NextPos.GetRow() - this->pos.GetRow();
-        DisRow = abs(DisRow) , DisCol = abs(DisCol);
-        if(DisCol == 0 || DisRow == 0) return false;
-        else if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)) return true;
-    }
-
     public:
     Knight(){
         this->NameP = "Knight";
     }
-    void Move(Position NextPos){
-        if(CheckMoveKnight(NextPos)){
-            this->pos.SetPos(NextPos);
-        }
+    bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        int DisCol = NextCol - CurCol;
+        int DisRow = NextRow - CurRow;
+        DisRow = abs(DisRow) , DisCol = abs(DisCol);
+        if(DisCol == 0 || DisRow == 0) return false;
+        else if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)) return true;
+        return false;
     }
+
 };
 
 class Bishop : public Piece{
@@ -88,10 +77,9 @@ class Bishop : public Piece{
     Bishop(){
         this->NameP = "Bishop";
     }
-    void Move(Position NextPos){
-        if(!CanMoveStraight(this->pos,NextPos) && CanMoveXeo(this->pos,NextPos)){
-            this->pos.SetPos(NextPos);
-        }
+    bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        if(!CanMoveStraight(CurRow,CurCol,NextRow,NextCol) && CanMoveXeo(CurRow,CurCol,NextRow,NextCol)) return true;
+        return false;
     }
 };
 
@@ -100,29 +88,22 @@ class Queen : public Piece{
     Queen(){
         this->NameP = "Queen";
     }
-    void Move(Position NextPos){
-        if(CanMoveStraight(this->pos,NextPos) || CanMoveXeo(this->pos,NextPos)){
-            this->pos.SetPos(NextPos);
-        }
+    bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol) || CanMoveXeo(CurRow,CurCol,NextRow,NextCol)) return true;
+        return false;
     }
 };
 
 class King : public Piece{
-    private:
-    bool CheckMoveKing(Position NextPos){
-        int DisCol = NextPos.GetCol() - this->pos.GetCol();
-        int DisRow = NextPos.GetRow() - this->pos.GetRow();
-        DisRow = abs(DisRow) , DisCol = abs(DisCol);
-        if(DisRow <= 1 || DisCol <= 1) return true;
-    }
-
     public:
     King(){
         this->NameP = "King";
     }
-    void Move(Position NextPos){
-        if(CheckMoveKing(NextPos)){
-            this->pos.SetPos(NextPos);
-        }
+    bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        int DisCol = NextCol - CurCol;
+        int DisRow = NextRow - CurRow;
+        DisRow = abs(DisRow) , DisCol = abs(DisCol);
+        if(DisRow <= 1 || DisCol <= 1) return true;
+        return false;
     }
 };

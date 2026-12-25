@@ -11,10 +11,11 @@ class Piece {
     std::string NameP;
     Position pos;
     Color col;
+    Piece* (*Board)[8] = nullptr;
 
     public:
     Piece() = default;
-    Piece(Color c, Position p, std::string namep = {});
+    Piece(Color c, std::string namep = {});
 
     void SetColor(Color c){
         col = c;
@@ -24,13 +25,11 @@ class Piece {
         return col;
     }
 
-    Position GetPos(){
-        return pos;
-    }
-
     std::string GetName(){
        return NameP; 
     }
 
-    void move();
+    virtual bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        return false;
+    }  
 };
