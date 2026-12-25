@@ -1,5 +1,5 @@
 #pragma once
-#include "Position.h"
+
 
 enum class Color{
     BLACK,
@@ -9,7 +9,6 @@ enum class Color{
 class Piece {
     protected:
     std::string NameP;
-    Position pos;
     Color col;
     Piece* (*Board)[8] = nullptr;
 

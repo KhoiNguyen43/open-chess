@@ -63,9 +63,34 @@ class Rook : public Piece{
     Rook(){
         this->NameP = "Rook";
     }
+    bool CheckValStraight(int CurRow, int CurCol, int NextRow, int NextCol){
+        if(CurRow == NextRow){
+            if(CurCol < NextCol){
+                for(int i = CurCol ; i < NextCol; i++){
+                    if(Board[CurRow][i] != nullptr) return false;
+                }
+            }
+            else if(CurCol > NextCol){
+                for(int i = CurCol ; i > NextCol; i--){
+                    if(Board[CurRow][i] != nullptr) return false;
+                }
+            }
+        }else if(CurCol == NextCol){
+            if(CurRow < NextRow){
+                for(int i = CurRow ; i < NextRow; i++){
+                    if(Board[i][CurCol] != nullptr) return false;
+                }
+            }
+            else if(CurRow > NextRow){
+                for(int i = CurRow ; i > NextRow; i--){
+                    if(Board[i][CurCol] != nullptr) return false;
+                }
+            }
+        } 
+        return true;      
+    }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
-        Piece* target = Board[NextRow][NextCol];
-        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol)) return true;
+        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol) && CheckValStraight(CurRow,CurCol,NextRow,NextCol)) return true;
         return false;
     }
 };
@@ -122,7 +147,8 @@ class King : public Piece{
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
-        if(DisRow <= 1 || DisCol <= 1) return true;
+        bool CanMove = (Board[NextRow][NextCol]->GetColor() != this->GetColor()) && (Board[NextRow][NextCol] != nullptr);
+        if((DisRow <= 1 || DisCol <= 1) && CanMove) return true;
         return false;
     }
 };

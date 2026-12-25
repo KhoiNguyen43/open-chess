@@ -29,9 +29,10 @@ int Start(){
         {
         case 1:{
             PlayingChess();
+            break;
         }
         case 2:
-            std::cout << "Cam on ban da choi!";
+            std::cout << "Cam on ban da choi!\n";
             return 0;
         }
     }
