@@ -101,14 +101,14 @@ class Knight : public Piece{
         this->NameP = "Knight";
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
+        if (Board == nullptr) return false;
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
-        if(DisCol == 0 || DisRow == 0 || Board[NextRow][NextCol]->GetColor() == this->GetColor()) return false;
-        else if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)) return true;
+        if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)) return true;
+        else if(Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() == this->GetColor()) return false;
         return false;
     }
-
 };
 
 class Bishop : public Piece{
