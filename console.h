@@ -80,8 +80,10 @@ int PlayingChess(){
             case 2:
                 if(LuotQuanTrang) std::cout << "Quan Trang Dau Hang\n";
                 else std::cout << "Quan Den Dau Hang\n";
-                std::cout << "Cam on ban da choi!\n";
                 return 0;
+            default:
+                std::cout << "Vui Long Nhap Dung!\n";;
+                break;
             }                   
     } 
     return 0;

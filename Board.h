@@ -116,9 +116,6 @@ class BoardChess {
 
             if(!((Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() != Board[CurRow][CurCol]->GetColor()) || (Board[NextRow][NextCol] == nullptr))) return false;
 
-            // if (Board[NextRow][NextCol] != nullptr) {
-            //     delete Board[NextRow][NextRow];
-            // }
             Board[NextRow][NextCol] = current;
             Board[CurRow][CurCol] = nullptr;
             return true;
