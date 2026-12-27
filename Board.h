@@ -114,6 +114,8 @@ class BoardChess {
                 return false;
             }
 
+            if(!((Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() != Board[CurRow][CurCol]->GetColor()) || (Board[NextRow][NextCol] == nullptr))) return false;
+
             // if (Board[NextRow][NextCol] != nullptr) {
             //     delete Board[NextRow][NextRow];
             // }

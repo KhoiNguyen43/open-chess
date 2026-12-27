@@ -4,7 +4,30 @@
 #include <cmath>
 
 //Di Thang
-bool CanMoveStraight(int CurRow, int CurCol, int NextRow, int NextCol, Piece* (*Board)[8]){
+bool CanMoveStraight(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Board[8][8]){
+    if(CurRow == NextRow){
+        if(CurCol < NextCol){
+            for(int i = CurCol + 1 ; i < NextCol; i++){
+                if(Board[CurRow][i] != nullptr) return false;
+            }
+        }
+        else if(CurCol > NextCol){
+            for(int i = CurCol - 1 ; i > NextCol; i--){
+                if(Board[CurRow][i] != nullptr) return false;
+            }
+        }
+    }else if(CurCol == NextCol){
+        if(CurRow < NextRow){
+            for(int i = CurRow + 1 ; i < NextRow; i++){
+                if(Board[i][CurCol] != nullptr) return false;
+            }
+        }
+        else if(CurRow > NextRow){
+            for(int i = CurRow - 1 ; i > NextRow; i--){
+                if(Board[i][CurCol] != nullptr) return false;
+            }
+        }
+    } 
     if(CurRow == NextRow || CurCol == NextCol) return true;
     return false;
 }
@@ -106,9 +129,7 @@ class Knight : public Piece{
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
-        if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)){
-            if((Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() != this->GetColor()) || Board[NextRow][NextCol] == nullptr) return true;
-        }
+        if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)) return true;
         return false;
     }
 };
