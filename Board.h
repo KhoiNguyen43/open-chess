@@ -104,7 +104,7 @@ class BoardChess {
         bool MovePiece(int CurRow, int CurCol, int NextRow, int NextCol) {
             Piece* current = GetPiece(CurRow, CurCol);
             if(current == nullptr){
-                std::cout << "Gia tri dang tro den bi trong";
+                std::cout << "Gia tri dang chon bi trong";
                 return false;
             }
             if(NextRow < 0 || NextRow > 8 || NextCol < 0 || NextCol > 8) return false;

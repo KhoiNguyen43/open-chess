@@ -1,9 +1,10 @@
 #pragma once
 #include "Piece.h"
+#include <iostream>
 #include <cmath>
 
 //Di Thang
-bool CanMoveStraight(int CurRow, int CurCol, int NextRow, int NextCol){
+bool CanMoveStraight(int CurRow, int CurCol, int NextRow, int NextCol, Piece* (*Board)[8]){
     if(CurRow == NextRow || CurCol == NextCol) return true;
     return false;
 }
@@ -90,7 +91,7 @@ class Rook : public Piece{
         return true;      
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
-        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol) && CheckValStraight(CurRow,CurCol,NextRow,NextCol)) return true;
+        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol,Board)) return true;
         return false;
     }
 };
@@ -105,8 +106,9 @@ class Knight : public Piece{
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
-        if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)) return true;
-        else if(Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() == this->GetColor()) return false;
+        if((DisRow == 1 && DisCol == 2) || (DisRow == 2 && DisCol == 1)){
+            if((Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() != this->GetColor()) || Board[NextRow][NextCol] == nullptr) return true;
+        }
         return false;
     }
 };
@@ -133,7 +135,7 @@ class Queen : public Piece{
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
         bool DiXungQuanh = (DisRow == 1) || (DisCol == 1) || !(target->GetColor() == this->GetColor());
-        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol) || CanMoveXeo(CurRow,CurCol,NextRow,NextCol)) return true;
+        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol,Board) || CanMoveXeo(CurRow,CurCol,NextRow,NextCol)) return true;
         return false;
     }
 };

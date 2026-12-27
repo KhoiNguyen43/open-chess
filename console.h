@@ -72,7 +72,7 @@ int PlayingChess(){
                         break;
                     }else std::cout << "Vi tri khong hop le!\n";
                 }else{
-                    std::cout << "Vui Long Chon Dung Quan Cua Ban!";
+                    std::cout << "Vui Long Chon Dung Quan Cua Ban!\n";
                 }
             }        
             break;
