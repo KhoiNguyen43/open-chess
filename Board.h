@@ -56,7 +56,6 @@ class BoardChess {
                 }
             }
         }
-        
 
     void ShowChessBoard() {
         const int CELL_W = 10;
@@ -100,10 +99,11 @@ class BoardChess {
         Color co = Board[Row][Col]->GetColor();
         if(Board[Row][Col]->GetName() == "Pawn"){
             if((co == Color::WHITE && Row == 0) || (co == Color::BLACK && Row == 7)){
-                delete[] Board[Row][Col];
+                // delete[] Board[Row][Col];
                 Queen* q = new Queen();
                 q->SetColor(co);
                 Board[Row][Col] = q;
+                Board[Row][Col]->SetBoard(Board);
             }
         }
     }

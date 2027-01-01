@@ -98,6 +98,7 @@ class Pawn : public Piece{
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
+        std::cout << (Board == nullptr);
         Piece* target = Board[NextRow][NextCol];
         if(this->GetColor() == Color::WHITE){    
             if(CurRow == 6 && DisRow == -2 && DisCol == 0){
