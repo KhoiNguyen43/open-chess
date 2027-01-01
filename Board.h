@@ -122,6 +122,7 @@ class BoardChess {
         if(CurRow == NextRow && CurCol == NextCol) return false;
 
         if (!current->CheckMove(CurRow,CurCol,NextRow,NextCol)) {
+            bool canMove = current->CheckMove(CurRow,CurCol,NextRow,NextCol);
             return false;
         }
 

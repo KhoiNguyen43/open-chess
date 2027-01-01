@@ -34,6 +34,7 @@ bool CanMoveStraight(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Bo
 
 //Di Xeo
 bool CanMoveXeo(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Board[8][8]){
+        if(CurRow == NextRow || CurCol == NextCol) return false;
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
@@ -45,6 +46,7 @@ bool CanMoveXeo(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Board[8
                     if(Board[r][c] != nullptr) return false;
                     r++; 
                     c++;
+                    
                 }
             }
             else if(CurRow < NextRow && CurCol > NextCol){
@@ -170,7 +172,10 @@ class Queen : public Piece{
         this->NameP = "Queen";
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
-        if(CanMoveStraight(CurRow,CurCol,NextRow,NextCol,Board) || CanMoveXeo(CurRow,CurCol,NextRow,NextCol,Board) || CanMoveAround(CurRow,CurCol,NextRow,NextCol)) return true;
+        bool canMoveStraight = CanMoveStraight(CurRow, CurCol, NextRow, NextCol, Board);
+        bool canMoveXeo = CanMoveXeo(CurRow, CurCol, NextRow, NextCol, Board);
+        bool canMoveAround = CanMoveAround(CurRow, CurCol, NextRow, NextCol);
+        if(canMoveStraight || canMoveXeo || canMoveAround) return true;
         return false;
     }
 };
