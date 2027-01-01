@@ -32,9 +32,9 @@ bool CanMoveStraight(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Bo
     return false;
 }
 
-//Di Xeo
-bool CanMoveXeo(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Board[8][8]){
-        if(CurRow == NextRow || CurCol == NextCol) return false;
+//Di Diagonal
+bool CanMoveDiagonal(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Board[8][8]){
+        // if(CurRow == NextRow || CurCol == NextCol) return false;
         int DisCol = NextCol - CurCol;
         int DisRow = NextRow - CurRow;
         DisRow = abs(DisRow) , DisCol = abs(DisCol);
@@ -76,8 +76,9 @@ bool CanMoveXeo(int CurRow, int CurCol, int NextRow, int NextCol, Piece* Board[8
                     c--;
                 }
             }
+            return true;
         }
-        return true;
+        return false;
 }
 
 bool CanMoveAround(int CurRow, int CurCol, int NextRow, int NextCol){
@@ -161,7 +162,7 @@ class Bishop : public Piece{
         this->NameP = "Bishop";
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
-        if(CanMoveXeo(CurRow,CurCol,NextRow,NextCol,Board)) return true;
+        if(CanMoveDiagonal(CurRow,CurCol,NextRow,NextCol,Board)) return true;
         return false;
     }
 };
@@ -173,9 +174,8 @@ class Queen : public Piece{
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
         bool canMoveStraight = CanMoveStraight(CurRow, CurCol, NextRow, NextCol, Board);
-        bool canMoveXeo = CanMoveXeo(CurRow, CurCol, NextRow, NextCol, Board);
-        bool canMoveAround = CanMoveAround(CurRow, CurCol, NextRow, NextCol);
-        if(canMoveStraight || canMoveXeo || canMoveAround) return true;
+        bool canMoveDiagonal = CanMoveDiagonal(CurRow, CurCol, NextRow, NextCol, Board);
+        if(canMoveStraight || canMoveDiagonal) return true;
         return false;
     }
 };
