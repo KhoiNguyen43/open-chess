@@ -62,6 +62,10 @@ int PlayingChess(){
                 std::cout << "Nhap vi tri Quan ban muon di(Nhap Dong Cot): ";
                 std::cin >> cr >> cc;
                 Piece* CurTurn = board.GetPiece((cr-1),(cc-1));
+                if(CurTurn == nullptr){
+                    std::cout << "Vi tri dang bi trong\n";
+                    break;
+                }
                 bool DungMau = (LuotQuanTrang && CurTurn->GetColor() == Color::WHITE) || (!LuotQuanTrang && CurTurn->GetColor() == Color::BLACK);
                 if(DungMau){
                     std::cout << "Ban dang chon quan: " << CurTurn->GetName() << " - " << cr << "/" << cc << std::endl;

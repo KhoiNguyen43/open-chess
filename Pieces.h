@@ -182,6 +182,11 @@ class King : public Piece{
     }
     bool CheckMove(int CurRow, int CurCol, int NextRow, int NextCol){
         if(CanMoveAround(CurRow,CurCol,NextRow,NextCol)) return true;
+        Piece* target = Board[CurRow][CurCol];
+        // if(target->GetColor() == Color::WHITE){
+        //     bool CheckNull = (Board[7][5] == nullptr) && (Board[7][6] == nullptr);
+
+        // }
         return false;
     }
 };
