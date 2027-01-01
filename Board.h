@@ -94,29 +94,42 @@ class BoardChess {
             std::cout << std::right << std::setw(LEFT_PAD) << (j + 1) << std::setw(RIGHT_PAD) << "";
         }
         std::cout << "\n";
-    }  
+    }
+    
+    void CheckPhongHau(int Row, int Col){
+        Color co = Board[Row][Col]->GetColor();
+        if(Board[Row][Col]->GetName() == "Pawn"){
+            if((co == Color::WHITE && Row == 0) || (co == Color::BLACK && Row == 7)){
+                delete[] Board[Row][Col];
+                Queen* q = new Queen();
+                q->SetColor(co);
+                Board[Row][Col] = q;
+            }
+        }
+    }
         
-        Piece* GetPiece(int Row, int Col){
-            if(Row < 0 || Row > 8 || Col < 0 || Col > 8) return nullptr;
-            return Board[Row][Col];
+    Piece* GetPiece(int Row, int Col){
+        if(Row < 0 || Row > 8 || Col < 0 || Col > 8) return nullptr;
+        return Board[Row][Col];
+    }
+
+    bool MovePiece(int CurRow, int CurCol, int NextRow, int NextCol) {
+        Piece* current = GetPiece(CurRow, CurCol);
+        if(Board[CurRow][CurCol] == nullptr){
+            return false;
+        }
+        if(NextRow < 0 || NextRow > 8 || NextCol < 0 || NextCol > 8) return false;
+        if(CurRow == NextRow && CurCol == NextCol) return false;
+
+        if (!current->CheckMove(CurRow,CurCol,NextRow,NextCol)) {
+            return false;
         }
 
-        bool MovePiece(int CurRow, int CurCol, int NextRow, int NextCol) {
-            Piece* current = GetPiece(CurRow, CurCol);
-            if(Board[CurRow][CurCol] == nullptr){
-                return false;
-            }
-            if(NextRow < 0 || NextRow > 8 || NextCol < 0 || NextCol > 8) return false;
-            if(CurRow == NextRow && CurCol == NextCol) return false;
+        if(!((Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() != Board[CurRow][CurCol]->GetColor()) || (Board[NextRow][NextCol] == nullptr))) return false;
 
-            if (!current->CheckMove(CurRow,CurCol,NextRow,NextCol)) {
-                return false;
-            }
-
-            if(!((Board[NextRow][NextCol] != nullptr && Board[NextRow][NextCol]->GetColor() != Board[CurRow][CurCol]->GetColor()) || (Board[NextRow][NextCol] == nullptr))) return false;
-
-            Board[NextRow][NextCol] = current;
-            Board[CurRow][CurCol] = nullptr;
-            return true;
-        }
+        Board[NextRow][NextCol] = current;
+        if(NextRow == 7 || NextRow == 0) CheckPhongHau(NextRow,NextCol);
+        Board[CurRow][CurCol] = nullptr;
+        return true;
+    }
 };
